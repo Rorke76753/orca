@@ -212,11 +212,6 @@ export function createUiUpdateActions(set: AppStoreSet, get: AppStoreGet): Parti
         // Bringing a closed offer back lasts for this session; the saved dismissal stays.
         ...(collapsed ? {} : { dismissedUpdateVersion: null })
       }),
-    updateReassuranceSeen: false,
-    markUpdateReassuranceSeen: () => {
-      void window.api.ui.set({ updateReassuranceSeen: true }).catch(console.error)
-      set({ updateReassuranceSeen: true })
-    },
     seenMacosUpdateRequirement: null,
     markMacosUpdateRequirementSeen: (minimumMacosVersion) => {
       void window.api.ui
